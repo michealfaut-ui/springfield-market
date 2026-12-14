@@ -6,15 +6,18 @@ import { revalidatePath } from 'next/cache';
 
 const mask = (t: string) => (t ? t.slice(0, 6) + '••••••••' + t.slice(-4) : '');
 
-export async function GET() {
+export async function GET(req: Request) {
   return handle(async () => {
     await requireAdmin();
+    const code = process.env.SHOP_ACCESS_CODE;
+    const origin = process.env.NEXT_PUBLIC_SITE_URL || new URL(req.url).origin;
     const tg = await getTelegramSettings();
     return ok({
       shop: await getShopSettings(),
       // Le jeton n'est jamais renvoyé en entier au navigateur
       telegram: { enabled: tg.enabled, chat_id: tg.chat_id, has_token: Boolean(tg.bot_token), token_preview: mask(tg.bot_token) },
       mode: db().mode,
+      access_link: code ? `${origin}/?acces=${encodeURIComponent(code)}` : null,
     });
   });
 }

@@ -7,6 +7,7 @@ type Data = {
   shop: { currency: string; tagline: string; delivery_info: string };
   telegram: { enabled: boolean; chat_id: string; has_token: boolean; token_preview: string };
   mode: string;
+  access_link: string | null;
 };
 const CURRENCIES = [['EUR', 'Euro (€)'], ['XOF', 'Franc CFA BCEAO (FCFA)'], ['XAF', 'Franc CFA BEAC (FCFA)'], ['USD', 'Dollar US ($)'], ['CAD', 'Dollar canadien'], ['CHF', 'Franc suisse'], ['MAD', 'Dirham marocain'], ['TND', 'Dinar tunisien'], ['DZD', 'Dinar algérien'], ['GBP', 'Livre sterling']];
 
@@ -58,6 +59,21 @@ export function SettingsForm() {
     <>
       <div className="admin-top"><h1 className="title-pop">Réglages</h1></div>
       <Msg where="top" />
+      <div className="card panel" style={{ background: d.access_link ? '#ddf7d0' : 'var(--yellow-soft)' }}>
+        <h2><Icon name="shield" /> Accès à la boutique</h2>
+        {d.access_link ? (
+          <>
+            <p className="mt-0"><b>Boutique privée activée.</b> Seules les personnes qui ont ce lien peuvent voir la boutique et commander :</p>
+            <div className="row" style={{ flexWrap: 'nowrap' }}>
+              <input className="input" readOnly value={d.access_link} onFocus={(e) => e.target.select()} />
+              <button type="button" className="btn btn-sm" onClick={() => { navigator.clipboard.writeText(d.access_link!); say('top', 'Lien copié ✔'); }}>Copier</button>
+            </div>
+            <p className="muted mb-0" style={{ fontSize: '.85rem' }}>Pour changer ce lien (et couper l’accès aux anciens), modifiez <span className="code">SHOP_ACCESS_CODE</span> dans Vercel puis faites « Redeploy ».</p>
+          </>
+        ) : (
+          <p className="mt-0 mb-0">La boutique est <b>publique</b>. Pour la rendre accessible uniquement par un lien secret, ajoutez la variable <span className="code">SHOP_ACCESS_CODE</span> dans Vercel (voir le guide).</p>
+        )}
+      </div>
       <div className="grid-2">
         <div className="card panel">
           <h2><Icon name="send" /> Notifications Telegram</h2>

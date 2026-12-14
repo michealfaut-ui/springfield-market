@@ -61,6 +61,7 @@ Vous allez utiliser 3 services :
 | `ADMIN_PASSWORD` | un mot de passe **long et unique** (12 caractères minimum) |
 | `SESSION_SECRET` | une longue suite aléatoire de 40 caractères ou plus (tapez n'importe quoi au clavier, par exemple `k8Pz2…`) |
 | `NEXT_PUBLIC_TIMEZONE` | votre fuseau horaire : `Europe/Paris`, `Africa/Abidjan`, `Africa/Dakar`, `America/Montreal`… |
+| `SHOP_ACCESS_CODE` | *(facultatif)* rend la boutique privée, accessible uniquement par lien : voir l'étape 5 bis |
 
 4. Cliquez sur **Deploy** et patientez 1 à 2 minutes. 🎉
 5. Vercel affiche votre site avec une adresse du type **`https://springfield-market.vercel.app`**.
@@ -131,6 +132,29 @@ Depuis le Dashboard, vous pouvez :
 📝 Précisions : Taille M, sonner 2 fois
 🔗 https://votre-site/admin/commandes/…
 ```
+
+---
+
+## Étape 5 bis : boutique privée, accessible uniquement par lien (facultatif)
+
+Si vous voulez que **seules les personnes à qui vous envoyez le lien** puissent voir la boutique et commander :
+
+1. Dans Vercel → **Settings → Environment Variables**, ajoutez :
+   - Key : `SHOP_ACCESS_CODE`
+   - Value : un code long et impossible à deviner, par exemple `donut-K7xQ2-mP94z` (lettres, chiffres et tirets)
+2. Faites **Deployments → ⋯ → Redeploy**.
+3. Dans votre Dashboard → **Réglages & Telegram**, le cadre **« Accès à la boutique »** affiche votre lien secret, par exemple :
+   `https://springfield-market.vercel.app/?acces=donut-K7xQ2-mP94z`
+   Copiez-le et envoyez-le à vos clients.
+
+Ce qui se passe ensuite :
+- **Sans le lien**, on ne voit qu'une page « Boutique privée 🔒 » : ni les produits, ni les prix, et aucune commande n'est possible.
+- **Avec le lien**, le client entre, et son appareil reste autorisé pendant 1 an (il peut revenir par l'adresse normale).
+- Le site est **exclu de Google** et des autres moteurs de recherche.
+- **Pour couper l'accès** à tous les anciens liens, changez `SHOP_ACCESS_CODE` puis faites **Redeploy**. Envoyez le nouveau lien aux clients que vous gardez.
+- Vous, une fois connecté au Dashboard, voyez toujours la boutique.
+
+> 🛡️ **Votre vie privée** : avec Vercel et Supabase, votre adresse IP personnelle (celle de votre box ou de votre téléphone) n'apparaît **nulle part**. Les visiteurs ne voient que les serveurs de Vercel. Rien ne tourne chez vous.
 
 ---
 

@@ -51,18 +51,19 @@ function seed(): Data {
   return { categories, products, orders: [], settings: {}, seq: 1000 };
 }
 
+let seeding: Promise<Data> | null = null;
 async function read(): Promise<Data> {
   try {
     return JSON.parse(await fs.readFile(FILE, 'utf8'));
   } catch {
-    const d = seed();
-    await write(d);
-    return d;
+    // Première utilisation : une seule création des données de démo, même si plusieurs requêtes arrivent ensemble
+    seeding ??= (async () => { const d = seed(); await write(d); return d; })();
+    return seeding;
   }
 }
 async function write(d: Data) {
   await fs.mkdir(DIR, { recursive: true });
-  const tmp = FILE + '.tmp';
+  const tmp = `${FILE}.${randomUUID()}.tmp`;
   await fs.writeFile(tmp, JSON.stringify(d, null, 2));
   await fs.rename(tmp, FILE);
 }
