@@ -582,3 +582,19 @@ h1, h2, h3, .display {
 @keyframes drive { from { transform: translateX(-220px); } to { transform: translateX(calc(100vw + 40px)); } }
 @keyframes puff { to { transform: translateX(-6px) scale(1.15); opacity: .6; } }
 @media (max-width: 760px) { .van { width: 120px; } .van-wrap { bottom: 6px; height: 80px; } }
+
+/* ---------- Telegram ---------- */
+.btn-tg { --btn-bg: #2aabee; --btn-fg: #fff; }
+.tg-float {
+  position: fixed; right: 16px; bottom: 16px; z-index: 60;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #2aabee; color: #fff; border: var(--border); border-radius: var(--radius-pill);
+  padding: 10px 18px 10px 12px; font-family: var(--font-display); font-size: 1.1rem; letter-spacing: .5px;
+  box-shadow: var(--shadow); transition: transform .2s var(--bounce);
+  animation: tgIn .6s var(--bounce) 1s both;
+}
+.tg-float:hover { transform: translateY(-3px) rotate(-3deg); }
+@keyframes tgIn { from { transform: scale(0) rotate(-30deg); } }
+@media (max-width: 600px) { .tg-float span { display: none; } .tg-float { padding: 12px; } }
+.or-sep { display: flex; align-items: center; gap: 12px; margin: 16px 0; font-weight: 900; color: var(--ink-soft); }
+.or-sep::before, .or-sep::after { content: ''; flex: 1; border-top: 2px dashed rgba(29,26,47,.25); }

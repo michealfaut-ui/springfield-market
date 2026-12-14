@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { FooterHills, Logo } from './Art';
 
-export function Footer({ deliveryInfo }: { deliveryInfo: string }) {
+export function Footer({ deliveryInfo, telegram }: { deliveryInfo: string; telegram?: string }) {
   return (
     <footer className="site-footer">
       <FooterHills />
@@ -22,6 +22,7 @@ export function Footer({ deliveryInfo }: { deliveryInfo: string }) {
           <h4>Infos</h4>
           <p style={{ opacity: 0.85, margin: 0 }}>{deliveryInfo}</p>
           <p style={{ opacity: 0.85 }}>Commande confirmée par téléphone.</p>
+          {telegram && <a href={telegram} target="_blank" rel="noreferrer" style={{ color: '#7fd3f7', fontWeight: 900 }}>✈️ Nous écrire sur Telegram</a>}
         </div>
       </div>
       <div className="footer-bottom">

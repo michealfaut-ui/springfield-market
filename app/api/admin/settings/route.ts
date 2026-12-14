@@ -1,6 +1,7 @@
 import { db, ShopError } from '@/lib/db';
 import { handle, ok, str } from '@/lib/api';
 import { requireAdmin } from '@/lib/auth';
+import { normalizeTelegram } from '@/lib/format';
 import { getShopSettings, getTelegramSettings } from '@/lib/settings';
 import { revalidatePath } from 'next/cache';
 
@@ -29,7 +30,10 @@ export async function PUT(req: Request) {
     if (b.shop) {
       const currency = str(b.shop.currency, 3).toUpperCase();
       if (!/^[A-Z]{3}$/.test(currency)) throw new ShopError('Devise invalide (ex : EUR, XOF, USD).');
+      const contact = normalizeTelegram(str(b.shop.contact_telegram, 120));
+      if (contact === null) throw new ShopError('Lien Telegram invalide. Exemple : @monpseudo ou t.me/monpseudo');
       await db().setSetting('shop', {
+        contact_telegram: contact,
         currency,
         tagline: str(b.shop.tagline, 200),
         delivery_info: str(b.shop.delivery_info, 200),

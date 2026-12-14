@@ -7,6 +7,7 @@ import { formatDate, formatPrice } from '@/lib/format';
 import { STATUS_LABELS } from '@/lib/types';
 import { Confetti } from '@/components/Confetti';
 import { LogoMark } from '@/components/Art';
+import { TelegramOrderButton } from '@/components/TelegramFloat';
 
 export const metadata: Metadata = { title: 'Commande confirmée', robots: { index: false } };
 
@@ -41,7 +42,10 @@ export default async function OrderConfirmation({ params, searchParams }: { para
           <div className="total-row mt-2 mb-0"><span>Total</span><span className="price">{formatPrice(order.total, shop.currency)}</span></div>
         </div>
         <p className="muted">💡 Garde ce numéro de commande. Tu peux enregistrer cette page dans tes favoris pour suivre son statut.</p>
-        <Link href="/boutique" className="btn btn-orange btn-lg mt-2">Continuer mes achats</Link>
+        <div className="row" style={{ justifyContent: 'center' }}>
+          <Link href="/boutique" className="btn btn-orange btn-lg mt-2">Continuer mes achats</Link>
+          <span className="mt-2"><TelegramOrderButton label="Une question ?" text={`Bonjour, c’est au sujet de ma commande ${order.number} 🙂`} /></span>
+        </div>
       </div>
     </div>
   );

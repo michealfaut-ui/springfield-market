@@ -6,12 +6,12 @@ import { Logo } from '../Art';
 import { Icon } from '../Icon';
 
 const NAV = [
-  { href: '/admin', label: 'Tableau de bord', icon: 'chart' },
+  { href: '/admin', label: 'Accueil', icon: 'home' },
   { href: '/admin/commandes', label: 'Commandes', icon: 'bag', badge: true },
-  { href: '/admin/produits', label: 'Produits', icon: 'box' },
-  { href: '/admin/categories', label: 'Catégories', icon: 'folder' },
+  { href: '/admin/produits', label: 'Mes produits', icon: 'box' },
+  { href: '/admin/categories', label: 'Rayons', icon: 'folder' },
   { href: '/admin/clients', label: 'Clients', icon: 'users' },
-  { href: '/admin/reglages', label: 'Réglages & Telegram', icon: 'settings' },
+  { href: '/admin/reglages', label: 'Réglages · Telegram', icon: 'telegram' },
 ];
 
 export function AdminShell({ children, newOrders, email, mode }: { children: React.ReactNode; newOrders: number; email: string; mode: string }) {

@@ -14,7 +14,6 @@ export function Header() {
   const links = [
     { href: '/', label: 'Accueil' },
     { href: '/boutique', label: 'La Boutique' },
-    { href: '/#categories', label: 'Catégories' },
     { href: '/panier', label: 'Mon panier' },
   ];
   return (

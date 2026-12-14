@@ -78,6 +78,7 @@ export type ShopSettings = {
   currency: string; // code ISO: EUR, XOF, USD, CAD...
   tagline: string;
   delivery_info: string;
+  contact_telegram: string; // lien t.me affiché aux clients ('' = aucun)
 };
 
 export type TelegramSettings = {

@@ -6,6 +6,7 @@ export const DEFAULT_SHOP: ShopSettings = {
   currency: 'EUR',
   tagline: 'Tout ce qu’il faut pour une vie bien remplie… et bien glacée !',
   delivery_info: 'Livraison rapide en ville · Paiement à la livraison',
+  contact_telegram: process.env.NEXT_PUBLIC_TELEGRAM_CONTACT || '',
 };
 
 export async function getShopSettings(): Promise<ShopSettings> {

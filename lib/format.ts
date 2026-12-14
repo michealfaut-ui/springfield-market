@@ -25,3 +25,18 @@ export function slugify(s: string) {
     .replace(/^-+|-+$/g, '')
     .slice(0, 80);
 }
+
+/** Transforme « @pseudo », « pseudo », « t.me/pseudo » ou un lien d'invitation en lien https://t.me/… */
+export function normalizeTelegram(input: string): string | null {
+  const v = input.trim().replace(/^https?:\/\//i, '').replace(/^(www\.)?(t|telegram)\.me\//i, '').replace(/^@/, '');
+  if (!v) return '';
+  if (!/^[A-Za-z0-9_+\-/]{3,80}$/.test(v)) return null;
+  return `https://t.me/${v}`;
+}
+
+/** Lien Telegram avec message pré-rempli (fonctionne pour un pseudo ; sinon ouvre juste la discussion). */
+export function telegramLink(contact: string, text?: string) {
+  if (!contact) return '';
+  const isUser = /^https:\/\/t\.me\/[A-Za-z0-9_]{4,32}$/.test(contact);
+  return text && isUser ? `${contact}?text=${encodeURIComponent(text)}` : contact;
+}

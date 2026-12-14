@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { getCatalog } from '@/lib/catalog';
 import { getShopSettings } from '@/lib/settings';
-import { HeroScene, PromoArt } from '@/components/Art';
+import { HeroScene } from '@/components/Art';
 import { ProductCard } from '@/components/ProductCard';
 import { Icon } from '@/components/Icon';
 
@@ -16,8 +16,8 @@ function Marquee({ items, yellow }: { items: string[]; yellow?: boolean }) {
 
 export default async function Home() {
   const [{ categories, products, catById }, shop] = await Promise.all([getCatalog(), getShopSettings()]);
-  const featured = products.filter((p) => p.is_featured);
-  const showcase = (featured.length >= 4 ? featured : products).slice(0, 8);
+  // Coups de cœur d'abord, puis le reste : le client voit tout de suite les produits
+  const showcase = [...products].sort((a, b) => Number(b.is_featured) - Number(a.is_featured) || Number(b.stock > 0) - Number(a.stock > 0)).slice(0, 12);
   const title1 = 'SPRINGFIELD'.split('');
 
   return (
@@ -44,7 +44,7 @@ export default async function Home() {
       <Marquee items={[shop.delivery_info, 'Donuts frais tous les jours', 'Commande en 1 minute', 'Les prix les plus fous de la ville', 'Service client souriant']} />
 
       {/* ===== Catégories ===== */}
-      <section className="section" id="categories">
+      {categories.length > 0 && <section className="section" id="categories">
         <div className="container">
           <div className="section-head">
             <span className="kicker">Les rayons</span>
@@ -61,15 +61,15 @@ export default async function Home() {
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
-      {/* ===== Produits vedettes ===== */}
+      {/* ===== Produits ===== */}
       <section className="section bg-sky">
         <div className="container">
           <div className="section-head">
-            <span className="kicker" style={{ background: 'var(--red)' }}>Les stars du rayon</span>
-            <h2 className="title-pop">Nos coups de cœur</h2>
-            <p>Les produits que toute la ville s’arrache en ce moment.</p>
+            <span className="kicker" style={{ background: 'var(--red)' }}>À ne pas rater</span>
+            <h2 className="title-pop">Nos produits</h2>
+            <p>Touche le bouton + pour ajouter au panier.</p>
           </div>
           {showcase.length ? (
             <div className="product-grid">
@@ -77,22 +77,7 @@ export default async function Home() {
             </div>
           ) : <p className="center muted">Les rayons se remplissent bientôt…</p>}
           <div className="center mt-4">
-            <Link href="/boutique" className="btn btn-lg">Voir tous les produits <Icon name="arrow" /></Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== Bannière promo ===== */}
-      <section className="section">
-        <div className="container">
-          <div className="promo-banner">
-            <div>
-              <span className="kicker" style={{ background: 'var(--yellow)', color: 'var(--ink)' }}>Offre gourmande</span>
-              <h2 className="title-pop">La boîte de 12 donuts,<br />le bonheur en barre !</h2>
-              <p>Parfait pour le bureau, les anniversaires… ou un mardi soir devant la télé.</p>
-              <Link href="/boutique?categorie=gourmandises" className="btn btn-white">J’en veux ! 🍩</Link>
-            </div>
-            <PromoArt />
+            {products.length > showcase.length && <Link href="/boutique" className="btn btn-lg">Voir tous les produits ({products.length}) <Icon name="arrow" /></Link>}
           </div>
         </div>
       </section>
@@ -105,7 +90,6 @@ export default async function Home() {
               { icon: 'truck', title: 'Livraison éclair', text: 'Notre camionnette orange file à travers la ville jusqu’à ta porte.', bg: 'var(--orange)' },
               { icon: 'phone', title: 'Commande facile', text: 'Ton nom, ton téléphone, et c’est parti. On te rappelle pour confirmer.', bg: 'var(--sky)' },
               { icon: 'shield', title: 'Paiement serein', text: 'Tu paies à la réception. Zéro stress, que des sourires.', bg: 'var(--green)' },
-              { icon: 'donut', title: 'Qualité Springfield', text: 'Des produits choisis avec amour (et un peu de sucre glace).', bg: 'var(--pink)' },
             ].map((x) => (
               <div key={x.title} className="card perk-card">
                 <div className="perk-icon" style={{ background: x.bg }}><Icon name={x.icon} size={42} stroke={2.4} /></div>

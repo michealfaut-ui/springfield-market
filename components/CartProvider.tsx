@@ -12,6 +12,7 @@ type CartCtx = {
   count: number;
   total: number;
   currency: string;
+  telegram: string;
   ready: boolean;
   drawerOpen: boolean;
   setDrawerOpen: (v: boolean) => void;
@@ -28,7 +29,7 @@ const Ctx = createContext<CartCtx | null>(null);
 const KEY = 'sm-cart-v1';
 const FUN = ['Miam ! 🍩', 'Excellent choix ! ⭐', 'Dans le panier ! 🛒', 'Ça c’est du shopping ! 🎉', 'Trop fort ! 💛'];
 
-export function CartProvider({ children, currency }: { children: React.ReactNode; currency: string }) {
+export function CartProvider({ children, currency, telegram = '' }: { children: React.ReactNode; currency: string; telegram?: string }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [ready, setReady] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -91,10 +92,10 @@ export function CartProvider({ children, currency }: { children: React.ReactNode
   }, [items]);
 
   const value = useMemo<CartCtx>(() => ({
-    items, ready, currency, drawerOpen, setDrawerOpen, add, setQty, remove, clear, sync, toast, bump,
+    items, ready, currency, telegram, drawerOpen, setDrawerOpen, add, setQty, remove, clear, sync, toast, bump,
     count: items.reduce((s, i) => s + i.qty, 0),
     total: Math.round(items.reduce((s, i) => s + i.qty * i.price, 0) * 100) / 100,
-  }), [items, ready, currency, drawerOpen, add, setQty, remove, clear, sync, toast, bump]);
+  }), [items, ready, currency, telegram, drawerOpen, add, setQty, remove, clear, sync, toast, bump]);
 
   return (
     <Ctx.Provider value={value}>

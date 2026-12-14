@@ -7,9 +7,10 @@ import { CartLines } from '@/components/CartDrawer';
 import { EmptyCartArt } from '@/components/Art';
 import { Icon } from '@/components/Icon';
 import { formatPrice } from '@/lib/format';
+import { TelegramOrderButton } from '@/components/TelegramFloat';
 
 export function Checkout() {
-  const { items, total, count, currency, ready, clear, sync } = useCart();
+  const { items, total, count, currency, ready, clear, sync, telegram } = useCart();
   const router = useRouter();
   const [form, setForm] = useState({ customer_name: '', customer_phone: '', customer_address: '', notes: '', website: '' });
   const [error, setError] = useState('');
@@ -111,6 +112,18 @@ export function Checkout() {
               {sending ? 'Envoi en cours…' : <>Valider ma commande · {formatPrice(total, currency)}</>}
             </button>
           </form>
+          {telegram && (
+            <div className="card" style={{ padding: 22, marginTop: 20, background: '#e3f4fd', textAlign: 'center' }}>
+              <p style={{ fontWeight: 900, marginTop: 0 }}>Vous préférez commander par message ?</p>
+              <TelegramOrderButton block label="Envoyer mon panier sur Telegram" text={
+                'Bonjour ! Je souhaite commander :\n' +
+                items.map((i) => `• ${i.qty} × ${i.name} (${formatPrice(i.price * i.qty, currency)})`).join('\n') +
+                `\nTotal : ${formatPrice(total, currency)}` +
+                (form.customer_name ? `\nNom : ${form.customer_name}` : '') +
+                (form.customer_phone ? `\nTéléphone : ${form.customer_phone}` : '')
+              } />
+            </div>
+          )}
         </div>
 
         <aside className="checkout-summary card" style={{ padding: 24, background: 'var(--yellow)' }}>

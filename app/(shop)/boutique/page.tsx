@@ -55,10 +55,6 @@ export default async function Shop({ searchParams }: { searchParams: Promise<Rec
           {categories.map((c) => (
             <Link key={c.id} href={href({ categorie: c.slug })} className={`chip ${cat?.id === c.id ? 'active' : ''}`}>{c.emoji} {c.name}</Link>
           ))}
-          <span style={{ flex: 1 }} />
-          {Object.entries(SORTS).map(([k, label]) => (
-            <Link key={k} href={href({ tri: k === 'recent' ? undefined : k })} className={`chip ${sort === k ? 'active' : ''}`} style={{ fontSize: '0.85rem' }}>{label}</Link>
-          ))}
         </div>
         {list.length ? (
           <div className="product-grid" style={{ paddingBottom: 40 }}>

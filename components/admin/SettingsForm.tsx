@@ -4,7 +4,7 @@ import { Icon } from '../Icon';
 import { api } from './api';
 
 type Data = {
-  shop: { currency: string; tagline: string; delivery_info: string };
+  shop: { currency: string; tagline: string; delivery_info: string; contact_telegram: string };
   telegram: { enabled: boolean; chat_id: string; has_token: boolean; token_preview: string };
   mode: string;
   access_link: string | null;
@@ -29,6 +29,14 @@ export function SettingsForm() {
     e.preventDefault(); setBusy('shop');
     try { await api('/api/admin/settings', { method: 'PUT', json: { shop: d!.shop } }); say('shop', 'Réglages enregistrés ✔'); }
     catch (er) { say('shop', (er as Error).message, true); } finally { setBusy(''); }
+  }
+  async function saveContact(e: React.FormEvent) {
+    e.preventDefault(); setBusy('contact');
+    try {
+      await api('/api/admin/settings', { method: 'PUT', json: { shop: d!.shop } });
+      await load();
+      say('contact', d!.shop.contact_telegram ? 'C’est en ligne ✔ Le bouton Telegram apparaît dans la boutique.' : 'Bouton Telegram retiré de la boutique.');
+    } catch (er) { say('contact', (er as Error).message, true); } finally { setBusy(''); }
   }
   async function saveTg(e?: React.FormEvent, override?: Partial<Data['telegram']>) {
     e?.preventDefault(); setBusy('tg');
@@ -59,6 +67,21 @@ export function SettingsForm() {
     <>
       <div className="admin-top"><h1 className="title-pop">Réglages</h1></div>
       <Msg where="top" />
+      <form className="card panel" onSubmit={saveContact} style={{ background: '#e3f5fe', borderColor: 'var(--ink)' }}>
+        <h2 style={{ color: '#1683c4' }}><Icon name="telegram" /> Votre lien Telegram pour les clients</h2>
+        <p className="mt-0">Mettez votre pseudo ou votre lien Telegram. Un <b>bouton bleu « Telegram »</b> apparaît alors partout dans la boutique : les clients peuvent vous écrire ou <b>envoyer leur commande en 1 clic</b>.</p>
+        <div className="field">
+          <label htmlFor="ctg">Pseudo ou lien Telegram</label>
+          <input id="ctg" className="input" style={{ fontSize: '1.15rem' }} value={d.shop.contact_telegram ?? ''} autoCapitalize="off" autoCorrect="off" spellCheck={false}
+            onChange={(e) => setD({ ...d, shop: { ...d.shop, contact_telegram: e.target.value } })} placeholder="@monpseudo  ou  https://t.me/monpseudo" />
+          <span className="hint">Votre pseudo se trouve dans Telegram → Réglages → « Nom d’utilisateur ». Laissez vide pour cacher le bouton.</span>
+        </div>
+        <Msg where="contact" />
+        <div className="row">
+          <button className="btn btn-tg" disabled={busy === 'contact'}><Icon name="check" /> Enregistrer</button>
+          {d.shop.contact_telegram && <a className="btn btn-white btn-sm" href="/" target="_blank" rel="noreferrer"><Icon name="eye" size={18} /> Voir la boutique</a>}
+        </div>
+      </form>
       <div className="card panel" style={{ background: d.access_link ? '#ddf7d0' : 'var(--yellow-soft)' }}>
         <h2><Icon name="shield" /> Accès à la boutique</h2>
         {d.access_link ? (
@@ -76,7 +99,7 @@ export function SettingsForm() {
       </div>
       <div className="grid-2">
         <div className="card panel">
-          <h2><Icon name="send" /> Notifications Telegram</h2>
+          <h2><Icon name="send" /> Recevoir les commandes sur mon Telegram</h2>
           <p className="muted mt-0">Recevez un message sur votre téléphone à chaque nouvelle commande (numéro, client, téléphone, produits, total, précisions).</p>
           <ol className="steps">
             <li>Dans Telegram, ouvrez <b>@BotFather</b>, envoyez <span className="code">/newbot</span>, choisissez un nom (ex : <i>Springfield Market Alertes</i>) puis un identifiant finissant par <i>bot</i>.</li>

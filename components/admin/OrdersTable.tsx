@@ -31,7 +31,7 @@ export function OrdersTable({ orders, currency }: { orders: Order[]; currency: s
     <>
       <div className="admin-top">
         <h1 className="title-pop">Commandes</h1>
-        <button className="btn btn-white btn-sm" onClick={exportCsv}><Icon name="note" size={18} /> Exporter (Excel)</button>
+        {orders.length > 0 && <button className="btn btn-white btn-sm" onClick={exportCsv}><Icon name="note" size={18} /> Exporter (Excel)</button>}
       </div>
       <div className="row" style={{ marginBottom: 8 }}>
         <div className="search" style={{ maxWidth: 380 }}><Icon name="search" /><input placeholder="N°, nom ou téléphone…" value={q} onChange={(e) => setQ(e.target.value)} /></div>
@@ -44,22 +44,22 @@ export function OrdersTable({ orders, currency }: { orders: Order[]; currency: s
           </button>
         ))}
       </div>
-      <div className="table-wrap">
-        <table className="table">
-          <thead><tr><th>Commande</th><th>Client</th><th>Articles</th><th>Total</th><th>Statut</th></tr></thead>
-          <tbody>
-            {list.map((o) => (
-              <tr key={o.id} className="clickable" onClick={() => router.push(`/admin/commandes/${o.id}`)}>
-                <td><b>{o.number}</b><div className="muted" style={{ fontSize: '.8rem' }}>{formatDate(o.created_at)}</div></td>
-                <td>{o.customer_name}<div className="muted" style={{ fontSize: '.8rem' }}>{o.customer_phone}</div></td>
-                <td style={{ fontSize: '.9rem' }}>{o.items.map((i) => `${i.quantity}× ${i.product_name}`).join(', ')}</td>
-                <td style={{ whiteSpace: 'nowrap' }}><b>{formatPrice(o.total, currency)}</b></td>
-                <td><span className={`badge status-${o.status}`}>{STATUS_LABELS[o.status]}</span></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {!list.length && <p className="center muted">Aucune commande à afficher.</p>}
+      <div className="ocards">
+        {list.map((o) => (
+          <div key={o.id} className="card ocard" role="link" tabIndex={0}
+            onClick={() => router.push(`/admin/commandes/${o.id}`)}
+            onKeyDown={(e) => e.key === 'Enter' && router.push(`/admin/commandes/${o.id}`)}
+            style={o.status === 'nouvelle' ? { background: 'var(--yellow-soft)' } : undefined}>
+            <div style={{ minWidth: 0 }}>
+              <div className="num">{o.customer_name} <span className={`badge status-${o.status}`} style={{ marginLeft: 6 }}>{STATUS_LABELS[o.status]}</span></div>
+              <div className="meta">{o.number} · {formatDate(o.created_at)}</div>
+              <div className="meta">📞 {o.customer_phone}</div>
+            </div>
+            <div className="tot">{formatPrice(o.total, currency)}</div>
+            <div className="items">{o.items.map((i) => `${i.quantity}× ${i.product_name}`).join(', ')}</div>
+          </div>
+        ))}
+        {!list.length && <div className="card center muted" style={{ padding: 30 }}>{orders.length ? 'Aucune commande à afficher.' : 'Pas encore de commande. Elles apparaîtront ici automatiquement 🛎️'}</div>}
       </div>
     </>
   );

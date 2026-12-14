@@ -18,15 +18,24 @@ export default async function Dashboard() {
     <>
       <div className="admin-top">
         <div>
-          <h1 className="title-pop">{hour < 18 ? 'Bonjour patron !' : 'Bonsoir patron !'} 🍩</h1>
+          <h1 className="title-pop">{hour < 18 ? 'Bonjour patron !' : 'Bonsoir patron !'}</h1>
           <p className="muted mt-0 mb-0">Voici ce qui se passe au magasin.</p>
         </div>
-        <Link href="/admin/produits/nouveau" className="btn btn-orange"><Icon name="plus" /> Nouveau produit</Link>
+      </div>
+
+      <div className="quick-grid">
+        <Link href="/admin/produits/nouveau" className="quick" style={{ background: 'var(--orange)', color: '#fff' }}><Icon name="plus" size={34} stroke={3} /><b>Ajouter un produit</b></Link>
+        <Link href="/admin/commandes" className="quick" style={{ background: 'var(--yellow)' }}>
+          <Icon name="bag" size={34} /><b>Commandes</b>
+          {(s.byStatus.nouvelle ?? 0) > 0 && <span className="quick-badge">{s.byStatus.nouvelle} nouvelle{(s.byStatus.nouvelle ?? 0) > 1 ? 's' : ''}</span>}
+        </Link>
+        <Link href="/admin/produits" className="quick" style={{ background: 'var(--sky)' }}><Icon name="box" size={34} /><b>Mes produits</b></Link>
+        <Link href="/admin/reglages" className="quick" style={{ background: '#2aabee', color: '#fff' }}><Icon name="telegram" size={34} /><b>Telegram</b></Link>
       </div>
 
       {!tg.enabled && (
         <div className="alert alert-info">
-          <Icon name="send" /> <span>Les notifications Telegram ne sont pas encore activées. <Link href="/admin/reglages" style={{ textDecoration: 'underline' }}>Les configurer en 2 minutes →</Link></span>
+          <Icon name="telegram" /> <span>Recevez chaque commande sur votre Telegram. <Link href="/admin/reglages" style={{ textDecoration: 'underline' }}>Activer en 2 minutes →</Link></span>
         </div>
       )}
 

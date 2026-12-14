@@ -80,20 +80,37 @@ Vous allez utiliser 3 services :
 
 Depuis le Dashboard, vous pouvez :
 
+Sur la page d'accueil du Dashboard, 4 grands boutons : **Ajouter un produit**, **Commandes**, **Mes produits**, **Telegram**.
+
 | Menu | Ce que vous pouvez faire |
 |---|---|
-| **Tableau de bord** | Chiffre d'affaires, commandes du jour, panier moyen, graphique des ventes sur 30 jours, meilleures ventes, stocks faibles |
-| **Commandes** | Toutes les commandes, recherche, filtre par statut, export Excel ; dans le détail : coordonnées du client, boutons Appeler / WhatsApp / SMS, changement de statut |
-| **Produits** | Ajouter, modifier, supprimer ; plusieurs photos (glisser-déposer, ordre réglable) ; prix, ancien prix (promo), stock, visibilité, « coup de cœur » |
-| **Catégories** | Créer, renommer, icône, couleur, ordre d'affichage |
+| **Accueil** | Les 4 grands boutons, le chiffre d'affaires, les commandes du jour, le graphique des ventes, les stocks faibles |
+| **Commandes** | Chaque commande dans une carte (client, téléphone, produits, total). Touchez une carte pour voir le détail, appeler le client (ou WhatsApp, SMS) et changer le statut |
+| **Mes produits** | Une carte par produit : stock avec − / +, interrupteur « En vente », boutons **Modifier** et **Supprimer** |
+| **Rayons** | Créer, renommer, icône, couleur, ordre d'affichage |
 | **Clients** | Liste des clients avec téléphone, adresse, nombre de commandes et total dépensé |
-| **Réglages & Telegram** | Devise (€, FCFA, $…), slogan d'accueil, infos de livraison, notifications Telegram |
+| **Réglages · Telegram** | Votre **lien Telegram pour les clients**, la devise, le slogan, les infos de livraison, la réception des commandes sur Telegram |
+
+**Ajouter un produit :** touchez **📷 Ajouter des photos** (galerie ou appareil photo), puis remplissez le nom, le prix et la quantité. Touchez **Enregistrer**. Le reste est facultatif.
 
 💡 **À savoir**
-- Les photos prises au téléphone sont réduites automatiquement avant l'envoi : c'est plus rapide, et elles s'affichent vite chez vos clients.
+- Les photos du téléphone, y compris celles de l'iPhone (format HEIC), sont converties et réduites automatiquement avant l'envoi. Elles s'affichent vite chez vos clients.
 - Passer une commande en **Annulée** remet automatiquement les articles en stock.
 - Un produit à **stock 0** s'affiche « Épuisé » et ne peut plus être commandé.
 - Pensez à supprimer ou remplacer les produits d'exemple avant d'annoncer la boutique.
+
+---
+
+## Étape 4 bis : le bouton Telegram pour vos clients (1 minute)
+
+Dashboard → **Réglages · Telegram** → la case bleue **« Votre lien Telegram pour les clients »**. Mettez votre pseudo (ex : `@monpseudo`) ou votre lien `t.me/...`, puis touchez **Enregistrer**.
+
+Ce que voient alors vos clients :
+- un **bouton bleu Telegram** en bas à droite de toutes les pages ;
+- **« Commander sur Telegram »** sur chaque produit, avec un message déjà écrit (nom du produit et prix) ;
+- **« Envoyer mon panier sur Telegram »** dans le panier, avec la liste des articles et le total.
+
+Votre pseudo se trouve dans Telegram → Réglages → « Nom d'utilisateur ». Pour retirer le bouton, videz la case et enregistrez.
 
 ---
 

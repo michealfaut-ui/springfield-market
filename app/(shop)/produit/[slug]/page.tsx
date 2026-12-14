@@ -9,6 +9,7 @@ import { Gallery } from '@/components/Gallery';
 import { AddToCartBlock } from '@/components/AddToCart';
 import { ProductCard } from '@/components/ProductCard';
 import { Icon } from '@/components/Icon';
+import { TelegramOrderButton } from '@/components/TelegramFloat';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -43,6 +44,12 @@ export default async function ProductPage({ params }: Props) {
           </div>
           <p className="pdp-desc">{p.description}</p>
           <div className="mt-3"><AddToCartBlock product={p} /></div>
+          {shop.contact_telegram && p.stock > 0 && (
+            <>
+              <div className="or-sep">ou</div>
+              <TelegramOrderButton block text={`Bonjour ! Je souhaite commander : ${p.name} (${formatPrice(p.price, shop.currency)}) 🙂`} />
+            </>
+          )}
           <div className="pdp-perks">
             <div className="perk"><Icon name="truck" size={28} />Livraison rapide</div>
             <div className="perk"><Icon name="money" size={28} />Paiement à la livraison</div>
