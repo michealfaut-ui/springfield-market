@@ -15,7 +15,7 @@ function Marquee({ items, yellow }: { items: string[]; yellow?: boolean }) {
 }
 
 export default async function Home() {
-  const [{ categories, products, catById }, shop] = await Promise.all([getCatalog(), getShopSettings()]);
+  const [{ products, catById }, shop] = await Promise.all([getCatalog(), getShopSettings()]);
   // Coups de cœur d'abord, puis le reste : le client voit tout de suite les produits
   const showcase = [...products].sort((a, b) => Number(b.is_featured) - Number(a.is_featured) || Number(b.stock > 0) - Number(a.stock > 0)).slice(0, 12);
   const title1 = 'SPRINGFIELD'.split('');
@@ -36,32 +36,11 @@ export default async function Home() {
           <div><p className="hero-slogan">{shop.tagline}</p></div>
           <div className="hero-actions">
             <Link href="/boutique" className="btn btn-orange btn-lg">Découvrir la boutique <Icon name="arrow" /></Link>
-            <Link href="#categories" className="btn btn-white btn-lg hide-mobile">Les rayons</Link>
           </div>
         </div>
       </section>
 
       <Marquee items={[shop.delivery_info, 'Donuts frais tous les jours', 'Commande en 1 minute', 'Les prix les plus fous de la ville', 'Service client souriant']} />
-
-      {/* ===== Catégories ===== */}
-      {categories.length > 0 && <section className="section" id="categories">
-        <div className="container">
-          <div className="section-head">
-            <span className="kicker">Les rayons</span>
-            <h2 className="title-pop">Qu’est-ce qui te fait envie ?</h2>
-            <p>Fais le tour du magasin sans bouger de ton canapé.</p>
-          </div>
-          <div className="cat-grid">
-            {categories.map((c) => (
-              <Link key={c.id} href={`/boutique?categorie=${c.slug}`} className="cat-card" style={{ ['--cat' as any]: c.color }}>
-                <span className="cat-emoji">{c.emoji}</span>
-                <span className="cat-name">{c.name}</span>
-                <span className="cat-count">{products.filter((p) => p.category_id === c.id).length} produits</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>}
 
       {/* ===== Produits ===== */}
       <section className="section bg-sky">
@@ -78,6 +57,21 @@ export default async function Home() {
           ) : <p className="center muted">Les rayons se remplissent bientôt…</p>}
           <div className="center mt-4">
             {products.length > showcase.length && <Link href="/boutique" className="btn btn-lg">Voir tous les produits ({products.length}) <Icon name="arrow" /></Link>}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== Galerie décorative ===== */}
+      <section className="section bg-dots" style={{ borderTop: 'var(--border)' }}>
+        <div className="container">
+          <div className="section-head">
+            <span className="kicker">Bienvenue à Springfield</span>
+            <h2 className="title-pop">La ville en images</h2>
+          </div>
+          <div className="deco-grid" aria-hidden="true">
+            {['IMG_3230', 'IMG_3234', 'IMG_3233', 'IMG_3248', 'IMG_3232', 'IMG_3249', 'IMG_3231'].map((n) => (
+              <div key={n} className="deco-tile"><img src={`/deco/${n}.jpeg`} alt="" loading="lazy" /></div>
+            ))}
           </div>
         </div>
       </section>
