@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Clients</title>
+<body style="font-family:sans-serif;padding:12px">
+<h2>Mes clients</h2><input id="pw" type="password" placeholder="Mot de passe admin"><button id="go">Voir</button><div id="l"></div>
+<script>
+const load=async()=>{
+ const H={authorization:'Bearer '+pw.value};
+ const r=await fetch('/api/vip',{headers:H});if(!r.ok)return alert('Mot de passe incorrect');
+ const d=await r.json();l.innerHTML='<p>'+d.length+' numéro(s)</p>';
+ d.forEach(c=>{const p=document.createElement('p');p.textContent=c.tel+' ('+c.date+') ';const b=document.createElement('button');b.textContent='Supprimer';
+  b.onclick=async()=>{await fetch('/api/vip?tel='+encodeURIComponent(c.tel),{method:'DELETE',headers:H});load()};p.appendChild(b);l.appendChild(p)})};
+go.onclick=load;
+</script>
